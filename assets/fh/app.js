@@ -141,9 +141,7 @@ const frame=T=>{const u=un(),c=glide(W<H?CF.m:CF.d),full=H/u;let s=scrollY/u;con
   const top=posters?.height?posters.top-OY()-8:H,bottom=posters?.height?posters.bottom-OY()+8:0;
   // 海报区不绘制神兽、云雾或倒影。海报随滚动离开后仍沿原轨迹运动。
   g.save();
-  if(posters?.height&&bottom>0&&top<H){
-   g.beginPath();if(top>0)g.rect(0,0,W,top);if(bottom<H)g.rect(0,bottom,W,H-bottom);g.clip();
-  }
+  const band=posters?.height&&bottom>0&&top<H;
   const F=CF.f||[.52,.018],ph=(T*F[1]+F[0])%1;
   // 用未滚动时的题字区决定轨迹；滚动仅改变遮罩，避免神兽被轮播带着走。
   const ceiling=posters?.height?(D.querySelector('.bar')?.offsetHeight||50):0;
@@ -180,6 +178,16 @@ const frame=T=>{const u=un(),c=glide(W<H?CF.m:CF.d),full=H/u;let s=scrollY/u;con
    g.restore();
   };
   sideGuardian(true,.12,.028);sideGuardian(false,.19,.024);
+  /* 海报带改软遮罩（2027-01-02 星哥：边界上云雾被切成一根直线断层）：中间照样全挖空、海报保持干净，
+     上下边缘各留一段渐变过渡，云雾淡出再淡回来，不再有刀切线。 */
+  if(band){
+   const FM=Math.max(48,Math.min(120,(bottom-top)*.18)),y0=Math.max(0,top-FM),y1=Math.min(H,bottom+FM);
+   if(y1>y0){
+    const a=Math.min(.49,FM*.9/(y1-y0)),grd=g.createLinearGradient(0,y0,0,y1);
+    grd.addColorStop(0,'rgba(0,0,0,0)');grd.addColorStop(a,'rgba(0,0,0,1)');grd.addColorStop(1-a,'rgba(0,0,0,1)');grd.addColorStop(1,'rgba(0,0,0,0)');
+    g.globalCompositeOperation='destination-out';g.fillStyle=grd;g.fillRect(0,y0,W,y1-y0);
+   }
+  }
   g.restore();
  }
  const EM=c[14],PE=c[15],hv=1-ease(sh*2.6);if(PE>.02&&hv>.01)for(const o of PT){const y=(o.y+T*o.v*(.6+o.z*.5))%1.12-.06,x=(o.x+T*.008+.045*Math.sin(T*.32+o.p)+.02*Math.sin(T*.8+o.p*2))%1.1-.05,z=u*.026*o.z;g.save();g.globalAlpha=PE*hv*Math.min(1,o.z*1.1)*Math.min(1,(1.06-y)*6);g.translate(x*W,y*H*.94);g.rotate(o.p+T*o.r+Math.sin(T*.5+o.p)*.5);g.scale(.32+.68*Math.abs(Math.cos(T*.55+o.p)),1);g.drawImage(pet,-z,-z*1.5,z*2,z*3);g.restore()}
