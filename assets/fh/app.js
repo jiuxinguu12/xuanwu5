@@ -702,7 +702,7 @@ go(parse(),{quiet:1})})();
 
 }catch(e){setTimeout(()=>{throw e})}
 try{/* 试看链接不让放外站音乐：这种地方只摆歌单，不去碰音源 */
-window.NOMUS=!/^(127\.0\.0\.1|localhost|(www\.)?feiyu5\.com)$/.test(location.hostname);
+window.NOMUS=!/^(127\.0\.0\.1|localhost|(www\.)?xuanwu5\.com|(www\.)?feiyu5\.com)$/.test(location.hostname);
 if(window.NOMUS){const r=document.getElementById('fy-music');r.id='fy-music-off';r.querySelector('[role=status]').textContent='这个试看链接放不了歌，正式网站点一下就响';r.querySelector('[data-music-play]').hidden=true;r.querySelector('[data-music-next]').hidden=true;const lp=r.querySelector('[data-music-loop]');if(lp)lp.hidden=true;r.querySelector('#mas').hidden=true;r.querySelector('.fy-music-panel').hidden=false;r.querySelectorAll('[data-music-track]').forEach(b=>b.disabled=true)}
 
 }catch(e){setTimeout(()=>{throw e})}
